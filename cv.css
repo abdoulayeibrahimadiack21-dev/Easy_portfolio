@@ -1,0 +1,590 @@
+body {
+        font-family: "Poppins", sans-serif;
+        background: #eef2f6;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        gap: 20px;
+    }
+
+    /* Layout */
+    .container {
+        display: flex;
+        width: 100%;
+        gap: 20px;
+    }
+
+    /* FORMULAIRE */
+    .formulaire {
+        width: 40%;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+        overflow-y: auto;
+        box-sizing: border-box;
+        /* Use max-height so the form doesn't force viewport overflow on small screens */
+        max-height: calc(100vh - 40px);
+    }
+
+    .formulaire h2 {
+        margin-bottom: 10px;
+        color: #1a4a7a;
+        border-left: 4px solid #1a4a7a;
+        padding-left: 10px;
+    }
+
+    label {
+        margin-top: 10px;
+        font-weight: 600;
+        display: block;
+    }
+
+    /* Larger spacing for structured section labels in the form */
+    .formulaire .section-label {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        display: block;
+        font-weight: 700;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-top: 5px;
+        font-size: 14px;
+    }
+
+    /* Make profile and description text a bit smaller to better fit on A4 exports */
+    #profil { font-size: 13px; line-height: 1.45; }
+    .item-desc { font-size: 13px; line-height: 1.45; color: #333; }
+    #cv_profil { font-size: 13px; line-height: 1.45; color: #333; }
+
+    /* ---------------------------------------------------------------------
+       Aperçu photo (formulaire) — état vide + état chargé
+       - `.photo-preview` : conteneur cliquable (affiche placeholder si vide)
+       - `.photo-preview.has-photo` : image visible, bord plein et ombre
+       --------------------------------------------------------------------- */
+    .photo-preview {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #f5f7fa; /* fond légèrement plus clair pour meilleure lisibilité */
+        border: 2px dashed #d7e3f4; /* bord discret quand vide */
+        padding: 3px; /* espacement interne réduit */
+        cursor: pointer;
+        position: relative; /* allow overlay positioning */
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+        margin-right: 10px; /* un peu plus d'espace entre la preview et les boutons */
+    }
+
+    /* Superposed small icon buttons on the photo preview */
+    .photo-overlay {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: flex;
+        gap: 6px;
+        z-index: 20;
+    }
+
+    .btn-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(0,0,0,0.45);
+        color: #fff;
+        font-size: 14px;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(2,6,23,0.18);
+    }
+
+    .btn-icon:focus { outline: 2px solid rgba(59,130,246,0.18); }
+
+    /* Ensure the form-side action buttons align vertically centered with the preview */
+    .photo-row { display:flex; gap:12px; align-items:center; }
+
+    .photo-preview:hover { transform: translateY(-3px); }
+
+    .photo-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    /* masquer l'image si aucun fichier n'est chargé */
+    .photo-preview:not(.has-photo) img { display: none; }
+
+    /* Placeholder visible uniquement quand il n'y a pas de photo */
+    .photo-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+        color: #738294;
+        font-size: 12px;
+        text-align: center;
+        width: 100%;
+        height: 100%;
+        padding: 2px;
+    }
+
+    .photo-placeholder svg { width: 28px; height: 28px; opacity: 0.95; }
+
+    .photo-placeholder::after { content: "Aucune photo"; display: block; font-size: 12px; color: #738294; }
+
+    /* Quand une photo est présente : bord plein & ombre légère */
+    .photo-preview.has-photo {
+        border-style: solid;
+        border-color: #e6eef9;
+        background: #fff;
+        box-shadow: 0 6px 14px rgba(2,6,23,0.08);
+    }
+
+    /* small adjustments for photo row */
+    .photo-row { gap: 12px; align-items: center; }
+    /* Actions alignées horizontalement à côté de l'aperçu
+       (retombe en colonne sur petits écrans) */
+    .photo-actions {
+        display:flex;
+        flex-direction:row;
+        gap:8px;
+        align-items:center;
+    }
+
+    /* Boutons plus compacts à côté de la photo */
+    .photo-actions .btn-primary.small,
+    .photo-actions .btn-delete.small {
+        padding: 8px 10px !important;
+        font-size: 13px !important;
+        min-width: 0;
+    }
+
+    /* focus style si le conteneur reçoit le focus via JS (utile pour accessibilité) */
+    .photo-preview:focus {
+        outline: 3px solid rgba(59,130,246,0.12);
+        outline-offset: 2px;
+    }
+
+    /* CV PREVIEW */
+    .cv-preview {
+        width: 60%;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 25px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    /* Bande bleue gauche - colonne structurée */
+    .side-left {
+        /* Vertical layout: photo, name, contact, lists */
+        flex: 0 0 280px;
+        background: linear-gradient(180deg, #123c69 0%, #0f3358 100%);
+        color: #ffffff;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        box-sizing: border-box;
+        min-width: 220px;
+    }
+
+    .side-left h3 {
+        margin-top: 18px;
+        font-size: 15px;
+        width: 100%;
+        border-bottom: 1px solid rgba(255,255,255,0.12);
+        padding-bottom: 6px;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #ffffff;
+        align-self: flex-start;
+    }
+
+    /* Small inline icon + text lines in the left column */
+    .side-left .info-line { display:flex; align-items:center; gap:10px; margin:8px 0; width:100%; color: rgba(255,255,255,0.95); padding-left:6px; }
+    .side-left .info-line svg { width:18px; height:18px; flex:0 0 18px; fill: currentColor; opacity:0.95; }
+    .side-left .info-line span { color: inherit; font-size:14px; }
+
+    /* Photo and name styling inside the left column */
+    .side-left img#cv_photo { width:140px; height:140px; border-radius:50%; object-fit:cover; border:4px solid rgba(255,255,255,0.12); box-shadow: 0 8px 20px rgba(2,6,23,0.25); display:block; margin:0 auto; }
+    .side-left .name-title { font-size:20px; font-weight:700; color: #ffffff; margin-top:8px; text-align:center; }
+
+    /* Lists in left column: compact, pill-like items */
+    .side-left ul { list-style: none; padding-left: 0; margin: 6px 0 0; width:100%; display:flex; flex-direction:column; gap:8px; }
+    .side-left ul li { background: rgba(255,255,255,0.06); padding:8px 10px; border-radius:8px; font-size:14px; }
+
+    /* Photo sizing and presentation inside the left column */
+    .side-left img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; box-shadow: 0 6px 18px rgba(0,0,0,0.25); display:block; }
+
+    /* Contenu principal CV */
+    .side-right {
+        flex: 1 1 auto;
+        padding: 25px;
+    }
+
+    .cv-container {
+        display: flex;
+        min-height: 0; /* allow children to shrink when column layout is used */
+        height: 100%;
+    }
+
+    .name-title {
+        font-size: 28px;
+        font-weight: bold;
+        color: #123c69;
+    }
+
+    .section-title {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #123c69;
+        border-left: 4px solid #123c69;
+        padding-left: 8px;
+        font-weight: 600;
+    }
+
+    /* Extra spacing between the 'Formation'/'Expérience' title and their first block in the CV preview */
+    .side-right .section-title + #cv_formation_list { margin-top: 16px; }
+    .side-right .section-title + #cv_experience_list { margin-top: 16px; }
+
+    /* Augmenter la taille des titres spécifiques à la colonne droite */
+    .side-right .section-title {
+        font-size: 28px; /* augmenté pour Profil / Formation / Expérience */
+        line-height: 1.08;
+        padding-left: 10px;
+    }
+
+    /* Slight spacing for ordered lists on the left column */
+    .side-left ol { padding-left: 20px; margin: 6px 0 12px; }
+    .side-left ol li { margin-bottom: 6px; }
+
+    /* Toolbar above preview (export / print) - will be placed outside the CV preview */
+    .top-toolbar, .preview-toolbar { display:flex; justify-content:flex-end; padding:12px; gap:8px; background: #f7fbff; border-bottom: 1px solid #eef2f6; }
+
+    /* Make the external toolbar fixed at top-right so it remains visible while scrolling */
+    .top-toolbar {
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        z-index: 1200;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(2,6,23,0.12);
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Ensure toolbar buttons visually match the main CTA 'Commencer maintenant' */
+    .top-toolbar .btn-primary {
+        padding: 12px 22px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+
+    /* Buttons */
+    .btn-primary { background: #3b82f6 !important; color: #fff !important; border: none !important; box-shadow: none !important; border-radius: 12px !important; }
+    .btn-delete { background: #e74c3c !important; color: #fff !important; border: none !important; box-shadow: none !important; border-radius: 12px !important; }
+    .btn-primary:focus, .btn-delete:focus { outline: none !important; box-shadow: none !important; }
+
+    .btn-primary.small { padding: 10px 18px !important; font-size: 15px !important; border-radius: 10px !important; }
+    .btn-delete.small { padding: 10px 16px !important; font-size: 15px !important; border-radius: 10px !important; }
+
+    /* Mobile-only Visualiser button (hidden by default, shown in small breakpoints below) */
+    #mobileViewBtn {
+        display: none;
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 16px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    /* On narrow screens make the toolbar full width and sit at the very top */
+    @media (max-width: 680px) {
+        .top-toolbar { position: fixed; left: 0; right: 0; top: 0; border-radius: 0; padding: 10px; justify-content: center; }
+        .container { padding-top: 56px; }
+    }
+
+    /* Print styles */
+    @media print {
+        @page { size: A4; margin: 10mm; }
+        html, body { margin: 0; padding: 0; width: 100%; height: auto; }
+        .formulaire { display: none !important; }
+        .top-toolbar, .preview-toolbar { display: none !important; }
+        .cv-preview { width: 100% !important; box-shadow: none !important; border-radius: 0 !important; background: #fff !important; padding: 0 !important; }
+        .container { display: block !important; gap: 0 !important; padding: 0 !important; }
+        .cv-container { display: block !important; }
+        .side-left, .side-right { width: 100% !important; display: block !important; box-shadow: none !important; padding: 12px 18px !important; }
+        .side-left { background: #123c69 !important; color: #fff !important; }
+        .side-left img { width: 120px !important; height: 120px !important; border-radius: 50% !important; object-fit: cover !important; }
+        .name-title { color: #fff !important; font-size: 22px !important; }
+        .section-title { color: #123c69 !important; font-size: 18px !important; }
+        .item-block, .item-block * { page-break-inside: avoid; }
+        /* Slightly smaller for print to avoid overflow */
+        #cv_profil, .item-desc { font-size: 12px !important; line-height: 1.35 !important; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        img, a, button { cursor: default !important; }
+    }
+
+
+
+  /* reponsive */
+
+@media (max-width: 900px) {
+
+    body {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .container {
+        flex-direction: column;
+        gap: 14px;
+        max-width: 980px;
+        margin: 0 auto;
+    }
+
+    .formulaire,
+    .cv-preview {
+        width: 100% !important;
+        height: auto;
+    }
+
+    .cv-container {
+        flex-direction: column;
+    }
+
+    .side-left,
+    .side-right {
+        width: 100% !important;
+    }
+
+    /* Responsive: increase field sizes and typography for better touch targets */
+    .formulaire { padding: 20px; }
+    .formulaire input, .formulaire textarea {
+        font-size: 16px;
+        padding: 12px;
+        line-height: 1.4;
+    }
+    .formulaire label { font-size: 15px; }
+    .cv-preview { font-size: 15px; }
+    .cv-preview .name-title { font-size: 26px; }
+}
+
+@media (max-width: 600px) {
+
+    body { padding: 6px; }
+
+    .formulaire { padding: 18px; }
+    .cv-preview { padding: 0; }
+
+    /* Sur mobile on cache complètement la zone d'aperçu : seul le formulaire reste visible */
+    .cv-preview { display: none !important; }
+
+    /* Show the Visualiser button on mobile and make it sticky at the bottom of the form */
+    #mobileViewBtn { display: block; position: sticky; bottom: 12px; z-index: 40; }
+
+    .side-left { text-align: center; }
+    .side-left img { margin: 0 auto; width: 110px; height: 110px; }
+
+    .name-title { font-size: 24px; text-align: center; }
+
+    .section-title { font-size: 20px; }
+
+    /* Larger, more comfortable inputs on phones */
+    input, textarea { font-size: 16px; padding: 12px; line-height: 1.35; }
+    .formulaire label { font-size: 15px; }
+
+    .top-toolbar { padding: 8px !important; }
+
+    /* keep inputs wide but avoid overflow */
+    .formulaire input, .formulaire textarea { width: 100%; min-width: 200px; box-sizing: border-box; }
+
+    /* Increase tap targets for small action buttons on mobile */
+    .btn-primary.small, .btn-delete.small {
+        padding: 12px 18px !important;
+        font-size: 16px !important;
+        border-radius: 12px !important;
+    }
+
+    /* Mobile: center personal info lines (email / tel / adresse) inside left preview */
+    .side-left .info-line {
+        justify-content: center;
+        padding-left: 0;
+    }
+    .side-left .info-line svg {
+        margin-right: 8px;
+        flex: 0 0 auto;
+    }
+    .side-left .info-line span {
+        display: inline-block;
+        text-align: center;
+        width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    body { padding: 6px; }
+
+    .formulaire { padding: 12px; height: auto; }
+    .formulaire h2 { font-size: 18px; }
+    label { font-size: 15px; }
+
+    /* Make inputs slightly larger and with better touch targets */
+    input, textarea { font-size: 15px; padding: 10px; }
+
+    .photo-preview { width: 64px; height: 64px; }
+    .photo-placeholder svg { width: 20px; height: 20px; }
+    .photo-placeholder::after { font-size: 10px; }
+
+    .btn-primary.small, .btn-delete.small { padding: 10px 14px !important; font-size: 14px !important; border-radius: 12px !important; }
+
+    .side-left { padding: 14px; }
+    .side-left img { width: 96px; height: 96px; }
+    .name-title { font-size: 20px; }
+
+    .side-left h3 { font-size: 16px; }
+    .side-right { padding: 14px; }
+    .section-title { font-size: 18px; }
+
+    .info-line svg { width: 16px; height: 16px; }
+    .info-line span { font-size: 13px; }
+
+    .top-toolbar .btn-primary { padding: 10px 16px; font-size: 14px; }
+
+    /* Keep fields full width but allow a comfortable min width */
+    .formulaire input, .formulaire textarea { width: 100%; min-width: 180px; box-sizing: border-box; }
+
+    /* Slightly larger preview text for readability */
+    .cv-preview { font-size: 14.5px; }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 5px;
+    }
+
+    .formulaire {
+        padding: 8px;
+    }
+
+    .formulaire h2 {
+        font-size: 16px;
+    }
+
+    label {
+        font-size: 13px;
+    }
+
+    input, textarea {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .photo-preview {
+        width: 50px;
+        height: 50px;
+    }
+
+    .photo-placeholder svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .photo-placeholder::after {
+        font-size: 9px;
+    }
+
+    .btn-primary.small, .btn-delete.small {
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+        border-radius: 10px !important;
+    }
+
+    .side-left {
+        padding: 10px;
+    }
+
+    .side-left img { width: 80px; height: 80px; }
+    .name-title { font-size: 18px; }
+
+    .formulaire input, .formulaire textarea { min-width: 160px; }
+    .cv-preview { font-size: 14px; }
+
+    .side-left h3 {
+        font-size: 14px;
+    }
+
+    .side-right {
+        padding: 10px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .info-line svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .info-line span {
+        font-size: 12px;
+    }
+
+    .top-toolbar {
+        padding: 6px !important;
+    }
+
+    .top-toolbar .btn-primary {
+        padding: 8px 12px;
+    }
+}
+
+/* Center and constrain the main container for large screens */
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* PDF generation progress overlay */
+.pdf-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.45);
+    z-index: 9999;
+}
+.pdf-overlay .box {
+    background: #fff;
+    color: #111;
+    padding: 18px 22px;
+    border-radius: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.25);
+}
+.pdf-overlay .spinner {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid rgba(0,0,0,0.12);
+    border-top-color: #3b82f6;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de CV - Style Canva</title>
+<link rel="stylesheet" href="cv.css">
+</head>
+
+<body>
+
+    <!-- Barre d'outils externe (export / print) -->
+    <div class="top-toolbar">
+        <button id="exportPdf" class="btn-primary">Exporter PDF</button>
+    </div>
+
+<div class="container">
+
+    <!-- FORMULAIRE -->
+    <div class="formulaire">
+        <h2>Formulaire à remplir</h2>
+
+        <label class="label-photo">Photo de profil</label>
+        <div class="photo-row">
+            <div class="photo-preview" id="form_photo_wrap" tabindex="0" role="button" aria-label="Sélectionner une photo">
+                <img id="form_photo_preview" src="" alt="Aperçu photo">
+                <div class="photo-placeholder" aria-hidden="true"></div>
+            </div>
+            <div class="photo-actions">
+                <button id="importPhoto" type="button" class="btn-primary small">Importer une photo</button>
+                <button id="removePhoto" type="button" class="btn-delete small">Supprimer</button>
+            </div>
+        </div>
+
+        <label>Nom complet</label>
+        <input id="nom" type="text" placeholder="Votre nom">
+
+        <label>Email</label>
+        <input id="email" type="email" placeholder="exemple@gmail.com">
+
+        <label>Téléphone</label>
+        <input id="tel" type="text" placeholder="+221...">
+
+        <label>Adresse</label>
+        <input id="adresse" type="text" placeholder="Votre ville">
+
+        <label>Profil</label>
+        <textarea id="profil" rows="4" placeholder="Décrivez-vous..."></textarea>
+        <label class="label-preview">Aperçu du profil</label>
+        <div id="form_profil_preview" class="form-profil-preview" style="white-space:pre-wrap;border:1px dashed #ddd;padding:8px;border-radius:6px;margin-top:6px;min-height:48px;color:#333;background:#fafafa">Votre profil s'affichera ici</div>
+
+        <label>Compétences</label>
+        <div style="display:flex;gap:8px;align-items:center">
+            <input id="competences" type="text" placeholder="Ex: Photoshop" style="flex:1">
+            <button id="addCompetence" type="button" class="btn-primary small">Ajouter</button>
+        </div>
+        <div id="form_competences" style="margin-top:8px"></div>
+
+        <label>Langues</label>
+        <div style="display:flex;gap:8px;align-items:center">
+            <input id="langues" type="text" placeholder="Ex: Français" style="flex:1">
+            <button id="addLangue" type="button" class="btn-primary small">Ajouter</button>
+        </div>
+        <div id="form_langues" style="margin-top:8px"></div>
+
+        <label>Qualités</label>
+        <div style="display:flex;gap:8px;align-items:center">
+            <input id="qualites" type="text" placeholder="Ex: Organisé" style="flex:1">
+            <button id="addQualite" type="button" class="btn-primary small">Ajouter</button>
+        </div>
+        <div id="form_qualites" style="margin-top:8px"></div>
+
+        <label>Centres d'intérêt</label>
+        <div style="display:flex;gap:8px;align-items:center">
+            <input id="centres" type="text" placeholder="Ex: Lecture" style="flex:1">
+            <button id="addCentre" type="button" class="btn-primary small">Ajouter</button>
+        </div>
+        <div id="form_centres" style="margin-top:8px"></div>
+
+        <label class="section-label">Formations</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+            <input id="formation_title" type="text" placeholder="Intitulé du diplôme / Titre" style="flex-basis:48%">
+            <input id="formation_institution" type="text" placeholder="Etablissement" style="flex-basis:48%">
+            <input id="formation_dates" type="text" placeholder="Dates (ex: 2019 - 2022)" style="flex-basis:48%">
+            <textarea id="formation_description" rows="3" placeholder="Description (optionnel)" style="flex-basis:100%"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+            <button id="addFormation" type="button" class="btn-primary small">Ajouter</button>
+        </div>
+        <div id="form_formation_entries" style="margin-top:8px"></div>
+
+        <label class="section-label">Expérience professionnelle</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+            <input id="exp_title" type="text" placeholder="Intitulé du poste" style="flex-basis:48%">
+            <input id="exp_company" type="text" placeholder="Entreprise" style="flex-basis:48%">
+            <input id="exp_dates" type="text" placeholder="Dates (ex: 2022 - Présent)" style="flex-basis:48%">
+            <textarea id="exp_description" rows="3" placeholder="Description" style="flex-basis:100%"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+            <button id="addExperience" type="button" class="btn-primary small">Ajouter</button>
+        </div>
+        <div id="form_experience_entries" style="margin-top:8px"></div>
+
+        <!-- Bouton mobile pour ouvrir la page de visualisation (visible uniquement en mobile) -->
+        <div style="margin-top:12px">
+            <button id="mobileViewBtn" type="button" class="btn-primary">Visualiser</button>
+        </div>
+
+    </div>
+
+    <!-- APERCU CV -->
+    <div class="cv-preview">
+        <div class="cv-container">
+
+            <!-- PARTIE GAUCHE -->
+            <div class="side-left">
+                <div style="text-align:center;margin-bottom:12px">
+                    <img id="cv_photo" src="" alt="Photo" style="width:170px;height:170px;border-radius:50%;object-fit:cover;border:3px solid #fff;display:block;margin:0 auto 8px;background:#fff;cursor:pointer">
+                    <input id="photoUpload" type="file" accept="image/*" style="display:none">
+                    <div style="display:flex;gap:8px;justify-content:center;margin-top:6px">
+                    
+                    </div>
+                    <div class="name-title" id="cv_nom" style="color:#fff;margin-top:8px">Votre Nom</div>
+                </div>
+
+                <h3>Informations personnelles</h3>
+                <p class="info-line"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5L4 8V6l8 5 8-5v2z"/></svg><span id="cv_email"></span></p>
+                <p class="info-line"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.24 1.02l-2.21 2.2z"/></svg><span id="cv_tel"></span></p>
+                <p class="info-line"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg><span id="cv_adresse"></span></p>
+
+                <h3>Compétences</h3>
+                <ul id="cv_competences"></ul>
+
+                <h3>Langues</h3>
+                <ul id="cv_langues"></ul>
+
+                <h3>Qualités</h3>
+                <ul id="cv_qualites"></ul>
+
+                <h3>Centres d'intérêt</h3>
+                <ul id="cv_centres"></ul>
+            </div>
+
+            <!-- PARTIE DROITE -->
+            <div class="side-right">
+
+                <div class="section-title">Profil</div>
+                <p id="cv_profil"></p>
+
+                <div class="section-title">Formation</div>
+                <div id="cv_formation_list"></div>
+
+                <div class="section-title">Expérience</div>
+                <div id="cv_experience_list"></div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- html2pdf.bundle was used before; include html2canvas + jsPDF for better A4 slicing -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

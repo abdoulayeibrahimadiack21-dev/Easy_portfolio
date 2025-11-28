@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualiser le CV</title>
+<link rel="stylesheet" href="cv.css">
+<!-- Ensure preview is visible on small screens for this page (overrides cv.css hide rule) -->
+<style>
+    @media (max-width: 600px) {
+        .preview-page .cv-preview { display: block !important; }
+        /* augmenter l'espace supérieur pour descendre la prévisualisation */
+        .preview-page .container { padding-top: 90px; }
+        .preview-page .cv-container { margin-top: 12px; }
+    }
+</style>
+</head>
+<body class="preview-page">
+
+    <div class="top-toolbar">
+        <button id="backBtn" class="btn-primary">Retour</button>
+        <button id="editBtn" class="btn-primary">Modifier</button>
+        <button id="exportPdf" class="btn-primary">Exporter PDF</button>
+    </div>
+
+    <div class="container">
+        <div class="cv-preview">
+            <div class="cv-container" id="preview_container">
+                <!-- Le contenu du CV sera injecté ici à partir de localStorage.cvDraft -->
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function(){
+        // Try to load draft into the preview container
+        const ok = typeof loadDraftToPreview === 'function' ? loadDraftToPreview() : false;
+        if(!ok){
+            const holder = document.getElementById('preview_container');
+            if(holder) holder.innerHTML = '<p style="padding:20px;color:#666">Aucun brouillon trouvé. Revenez sur la page de création pour saisir votre CV.</p>';
+        }
+
+        const back = document.getElementById('backBtn');
+        if(back) back.addEventListener('click', function(){ window.location.href='cv.html'; });
+        const edit = document.getElementById('editBtn');
+        if(edit) edit.addEventListener('click', function(){ window.location.href='cv.html'; });
+
+        // wire export button if present
+        const exportBtn = document.getElementById('exportPdf'); if(exportBtn) exportBtn.addEventListener('click', function(){ if(typeof exportPDF === 'function') exportPDF(); else window.print(); });
+    });
+</script>
+
+</body>
+</html>

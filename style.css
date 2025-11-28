@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; }
+input, textarea, select { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+/* Prevent iOS/Android zoom when focusing inputs */
+html, body {
+    -webkit-text-size-adjust: 100%;
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* AUTH/EDITOR FORM FIXED POSITION FOR MOBILE */
+@media (max-width:520px) {
+    .auth, .editor {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 92%;
+        max-width: 520px;
+        max-height: calc(100vh - 48px);
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 18px;
+        z-index: 1000;
+        border-radius: 12px;
+        box-shadow: 0 12px 36px rgba(2,6,23,0.16);
+        background: var(--card);
+    }
+
+    .auth input, .auth textarea, .editor input, .editor textarea {
+        font-size: 16px;
+    }
+
+    input:focus, textarea:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(37,99,235,0.08);
+    }
+
+    body.form-open { overflow: hidden; }
+}
+
+/* BODY */
+body {
+    background: #ffffff;
+    color: #222;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-size: 22px; font-weight: 600; }
+.nav-links { display: flex; align-items: center; gap: 20px; }
+.nav-links a { text-decoration: none; color: #000; font-weight: 500; }
+
+/* BUTTONS */
+.btn-primary {
+    background: #3b82f6; border: none; color: #fff;
+    padding: 12px 22px; border-radius: 8px; font-size: 16px;
+    cursor: pointer; transition: all 0.3s ease;
+}
+.btn-primary, a.btn-primary { text-decoration: none; }
+.btn-primary:hover, a.btn-primary:hover, .btn-primary:focus, a.btn-primary:focus { text-decoration: none; }
+.btn-primary:hover { background: #2563eb; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.3); }
+.btn-primary.small { padding: 8px 16px; font-size: 14px; }
+
+.btn-secondary {
+    background: #f3f4f6; border: 2px solid #d1d5db;
+    color: #374151; padding: 12px 22px; border-radius: 8px; font-size: 16px;
+    cursor: pointer; transition: all 0.3s ease;
+}
+.btn-secondary:hover { background: #e5e7eb; border-color: #9ca3af; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+/* Default: make plain buttons blue to match primary style, but do not override .btn-secondary or .btn-primary */
+button:not(.btn-delete):not(.btn-secondary):not(.btn-primary),
+input[type="button"]:not(.btn-delete):not(.btn-secondary):not(.btn-primary),
+input[type="submit"]:not(.btn-delete):not(.btn-secondary):not(.btn-primary) {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Deletion buttons keep a red style to signal destructive action */
+.btn-delete {
+    background: #e74c3c !important;
+    color: #fff !important;
+    border: 0 !important;
+    padding: 6px 10px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+}
+
+/* HERO SECTION */
+.hero { display: flex; align-items: center; justify-content: space-between; padding: 100px 50px 80px; }
+.hero-left { flex: 1; }
+.hero-left h1 { font-size: 48px; font-weight: 700; max-width: 500px; line-height: 1.2; margin-bottom: 25px; }
+.hero-right { flex: 1; display: flex; justify-content: center; }
+.hero-img { width: 500px; height: auto; }
+
+/* Ensure hero primary link has no bottom line/underline */
+.hero-left a.btn-primary, .hero-left .btn-primary {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+/* FEATURES */
+.features { margin-top: 40px; display: flex; gap: 60px; }
+.feature-item { display: flex; align-items: center; gap: 10px; }
+.feature-item .icon { font-size: 28px; color: #3b82f6; }
+
+/* PORTFOLIO CREATION / PREVIEW */
+.portfolio-creation, .portfolio-preview { padding: 80px 20px; background: #f8f9fa; }
+.container { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+
+.portfolio-creation h2, .portfolio-preview h2 {
+    font-size: 36px; font-weight: 700; margin-bottom: 40px; text-align: center;
+}
+
+.form-group { margin-bottom: 20px; text-align: left; }
+.form-group label { display: block; font-weight: 500; margin-bottom: 8px; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+.form-group textarea { resize: vertical; }
+
+/* PREVIEW CONTENT */
+#preview-content { margin-bottom: 40px; }
+.preview-actions { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.preview-name { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+.preview-contact { margin-bottom: 20px; }
+.preview-contact p { margin: 5px 0; }
+.preview-bio { font-size: 18px; line-height: 1.6; margin-bottom: 30px; }
+.preview-education, .preview-experience, .preview-skills, .preview-projects, .preview-hobbies { margin-bottom: 30px; }
+.preview-education h3, .preview-experience h3, .preview-skills h3, .preview-projects h3, .preview-hobbies h3 { font-size: 24px; font-weight: 600; margin-bottom: 15px; }
+.skill-tag { display: block; background: #3b82f6; color: #fff; padding: 5px 10px; border-radius: 4px; margin-bottom: 10px; }
+.image-gallery { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.project-image { width: 150px; height: 150px; object-fit: cover; border-radius: 8px; border: 1px solid #ddd; }
+
+/* LOGIN / REGISTER */
+.login-screen, .register-screen {
+    position: relative; min-height: 100dvh; width: 100%;
+    display: flex; justify-content: center; align-items: center;
+    padding: 20px; background: #f8f9fa;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+
+.login-container {
+    width: 100%; max-width: 400px; background: #fff;
+    padding: 30px 20px; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.login-container h1 { color: #333; margin-bottom: 10px; font-size: 28px; }
+.login-container p { color: #666; margin-bottom: 30px; }
+.login-container a { color: #3b82f6; text-decoration: none; font-weight: 500; }
+.login-container a:hover { text-decoration: underline; }
+.register-screen .login-container { max-width: 420px; }
+
+/* MODALS */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+.modal-content { background-color: #fff; margin: 15% auto; padding: 20px; border: 1px solid #888; width: 90%; max-width: 400px; border-radius: 8px; position: relative; }
+.close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+.close:hover, .close:focus { color: #000; text-decoration: none; }
+.modal h2 { text-align: center; margin-bottom: 20px; }
+
+/* TEMPLATE SELECTION */
+.template-selection { margin-bottom: 40px; }
+.template-selection h3 { font-size: 24px; font-weight: 600; margin-bottom: 20px; text-align: center; }
+.templates { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 30px; }
+.template-option { border: 2px solid #ddd; border-radius: 8px; padding: 15px; cursor: pointer; transition: all 0.3s ease; background: #fff; }
+.template-option:hover { border-color: #3b82f6; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.2); }
+.template-option.selected { border-color: #3b82f6; background: #f0f8ff; }
+.template-preview { text-align: center; }
+.template-header { font-size: 18px; font-weight: 600; margin-bottom: 10px; color: #3b82f6; }
+.template-content { font-size: 14px; color: #666; }
+.template-name { font-weight: 600; margin-bottom: 5px; }
+.template-contact { font-size: 0.8rem; color: #888; }
+.template-skills { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 0.5rem; }
+.template-skills .skill-tag { font-size: 10px; padding: 2px 6px; background: #f0f0f0; border-radius: 4px; color: #666; }
+
+/* LIVE PREVIEW SIDEBAR */
+.live-preview-sidebar { position: fixed; right: 0; top: 0; width: 400px; height: 100vh; background: #fff; box-shadow: -2px 0 10px rgba(0,0,0,0.1); z-index: 1000; overflow-y: auto; border-left: 1px solid #ddd; }
+.preview-header { padding: 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; }
+.preview-header h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.close-preview { background: none; border: none; font-size: 24px; cursor: pointer; color: #666; }
+.live-preview-content { padding: 20px; font-size: 14px; }
+
+/* RESPONSIVE (shortened for brevity: keep hero, navbar, forms responsive) */
+/* iOS keyboard handling for auth/register forms */
+.ios.input-focus .login-container,
+.ios.input-focus .register-screen .login-container {
+    position: fixed !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    top: var(--form-top, 12%) !important;
+    width: 94% !important;
+    max-width: 640px !important;
+    max-height: calc(var(--vh,1vh)*100 - 16px) !important;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    box-shadow: 0 18px 48px rgba(2,6,23,0.18) !important;
+}
+
+/* DASHBOARD / PORTFOLIO LIST RESPONSIVE */
+.dashboard {
+    padding: 40px 20px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.portfolio-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.portfolio-card {
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.portfolio-card .card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.portfolio-card img.avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.portfolio-card h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.portfolio-card p.meta {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.portfolio-card .card-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* For narrow viewports, make cards full-width and compact */
+@media (max-width: 520px) {
+    .dashboard { padding: 20px 12px; }
+    .portfolio-list { gap: 12px; grid-template-columns: 1fr; }
+    .portfolio-card { padding: 12px; }
+    .portfolio-card img.avatar { width: 56px; height: 56px; }
+    .dashboard-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* Tables (if used in dashboard) should scroll horizontally on small screens */
+.dashboard table { width: 100%; border-collapse: collapse; }
+.dashboard table thead { background: #f8fafc; }
+.dashboard table th, .dashboard table td { padding: 10px 12px; border: 1px solid #eee; text-align: left; }
+@media (max-width: 800px) {
+    .dashboard table { display: block; width: 100%; overflow-x: auto; }
+}
+
+/* GENERAL RESPONSIVE IMPROVEMENTS (excluding login & portfolio-creation) */
+/* NAVBAR: keep horizontal alignment on small screens */
+@media (max-width: 768px) {
+    .navbar { padding: 16px 20px; }
+    .logo { font-size: 20px; }
+    .nav-links { justify-content: flex-end; gap: 10px; }
+    .nav-links a, .nav-links button { font-size: 14px; }
+}
+
+/* HERO: ensure readable text and image scale between 320-900px */
+@media (max-width: 900px) {
+    .hero { flex-direction: column; text-align: center; gap: 28px; padding: 48px 18px; }
+    .hero-left h1 { font-size: 28px; max-width: none; }
+    .hero-img { width: 80%; max-width: 360px; }
+    .features { gap: 20px; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+    .hero { padding: 36px 12px; }
+    .hero-left h1 { font-size: 22px; }
+    .hero-img { width: 100%; max-width: 260px; }
+    .feature-item p { font-size: 13px; }
+}
+
+/* FEATURES: stack vertically on narrow screens */
+@media (max-width: 640px) {
+    .features { flex-direction: column; gap: 18px; align-items: center; }
+}
+
+/* TEMPLATES: make grid tighter on small screens */
+@media (max-width: 720px) {
+    .templates { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+}
+
+/* LIVE PREVIEW SIDEBAR: mobile behavior -> slide over full width when active */
+@media (max-width: 900px) {
+    .live-preview-sidebar { width: 100%; right: -100%; transition: right 0.28s ease; height: 100vh; }
+    .live-preview-sidebar.show { right: 0; }
+    .live-preview-sidebar { box-shadow: 0 -6px 20px rgba(0,0,0,0.12); }
+    .live-preview-content { padding: 16px; }
+}
+
+/* BUTTONS: ensure full-width where appropriate on small forms/sections (but not login) */
+@media (max-width: 520px) {
+    .container .btn-primary, .container .btn-secondary { width: 100%; display: block; }
+}
+
+/* Accessibility: larger tap targets on mobile for action buttons */
+@media (hover: none) and (pointer: coarse) {
+    .btn-primary, .btn-secondary { padding: 14px 18px; border-radius: 10px; }
+}
+
+/* --- STYLES CV --- */
+/* CV styles removed as requested */
+
+
+
